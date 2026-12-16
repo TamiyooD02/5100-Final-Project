@@ -1,0 +1,8 @@
+strategy,F1,Acc
+GB static (never updated),0.408,0.676
+GB retrained each batch,0.416,0.682
+RF static (never updated),0.333,0.691
+RF retrained each batch,0.403,0.711
+LR static (never updated),0.444,0.604
+LR retrained each batch,0.484,0.626
+Weighted Majority of static GB/RF/LR,0.37,0.689

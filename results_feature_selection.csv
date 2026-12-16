@@ -1,0 +1,9 @@
+features_kept,model,F1,AUC
+10,Gradient Boosting,0.387,0.64
+10,Random Forest (scratch),0.364,0.641
+20,Gradient Boosting,0.42,0.659
+20,Random Forest (scratch),0.376,0.665
+30,Gradient Boosting,0.377,0.658
+30,Random Forest (scratch),0.348,0.674
+all,Gradient Boosting,0.418,0.675
+all,Random Forest (scratch),0.374,0.689

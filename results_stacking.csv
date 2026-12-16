@@ -1,0 +1,5 @@
+model,F1,AUC,Acc
+Gradient Boosting,0.418,0.675,0.688
+Random Forest (scratch),0.374,0.689,0.708
+Logistic Regression,0.516,0.672,0.649
+STACKED (boss of the 3),0.521,0.699,0.671
