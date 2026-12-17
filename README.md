@@ -112,7 +112,7 @@ A topic that did change my perspective was decision trees since I had to utilize
 
 - Russell, S. and Norvig, P. (2021). *Artificial Intelligence: A Modern Approach*, 4th edition. Pearson. Sections 19.3 (decision trees), 19.4 (model selection), and 19.8 (ensemble learning, including 19.8.3 stacking and 19.8.6 online learning).
 - Python Software Foundation. *The Python Tutorial*. docs.python.org
-- Kraskov, A., Stögbauer, H., and Grassberger, P. (2004). Estimating mutual information. *Physical Review E*, 69(6), 066138. (The idea behind the mutual information scores used for feature selection.)
+- GeeksforGeeks. (2026, June 11). Feature selection techniques in machine learning. https://www.geeksforgeeks.org/machine-learning/feature-selection-techniques-in-machine-learning/ (for concept understanding)
 
 ## How to Run the Code
 
