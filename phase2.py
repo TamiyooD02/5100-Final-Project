@@ -1,7 +1,7 @@
 """
-Phase 2: Implementing the following extensions:
+Phase 2:
 Feature selection: keep only the most useful columns
-Stacking: a "boss" model combines other models
+Stacking: a boss model combines other models
 Online learning : students arrive over time
   
 One train/test split of 395 students can be lucky or unlucky, so the split is repeated 10 times
@@ -17,14 +17,14 @@ from sklearn.metrics import f1_score, roc_auc_score, accuracy_score
 from sklearn.feature_selection import SelectKBest, mutual_info_classif
 from sklearn.linear_model import LogisticRegression
  
-# Code from Phase 1
+# Phase 1 code
 from student_project.student_project import (
     load_data, preprocess_data, train_gb_pipeline, RandomForest,
 )
  
 FULL_DATA = "datasets/student-mat.csv"
 SEED = 42
-N_REPEATS = 10  # how many different train/test splits to try (to average out luck)
+N_REPEATS = 10
  
 # helper functions
 def get_data():
@@ -70,7 +70,6 @@ def score_columns(X_train, y_train):
 def run_feature_selection(X, y):
     print("\n FEATURE SELECTION ")
  
-    # How many columns to keep.
     columns_to_keep = [10, 20, 30, "all"]
     rows = []
  
@@ -105,7 +104,7 @@ def run_feature_selection(X, y):
             rf_f1_scores.append(f1_score(y_test, rf.predict(X_test), zero_division=0))
             rf_auc_scores.append(roc_auc_score(y_test, rf_chance))
 
-        # Adds one row per model to the table.
+
         rows.append([k, "Gradient Boosting", average(gb_f1_scores), average(gb_auc_scores)])
         rows.append([k, "Random Forest (scratch)", average(rf_f1_scores), average(rf_auc_scores)])
     table = pd.DataFrame(rows, columns=["features_kept", "model", "F1", "AUC"])
@@ -154,7 +153,7 @@ def stack_models(X_train, y_train, X_test):
         student = shuffled_order[position]
         part_of_student[student] = position % 4
  
-    # Collects the honest guesses
+    # Collects guesses
     honest_guesses = np.zeros((number_of_students, 3))
     for part in range(4):
         held_out = np.where(part_of_student == part)[0]
@@ -163,7 +162,7 @@ def stack_models(X_train, y_train, X_test):
             X_train.iloc[used_for_training], y_train[used_for_training],
             X_train.iloc[held_out])
  
-    # The boss model trained on the honest guesses.
+    # The boss model trained on guesses.
     boss = make_logistic()
     boss.fit(honest_guesses, y_train)
  
@@ -177,7 +176,6 @@ def run_stacking(X, y):
     print("\n STACKING")
  
     # Lists to collect scores from each of the 10 splits.
-    # model's order: Gradient Boosting, Random Forest, Logistic Regression, Stacked
     model_names = ["Gradient Boosting", "Random Forest (scratch)", "Logistic Regression", "STACKED (boss of the 3)"]
     f1_lists = [[], [], [], []]
     auc_lists = [[], [], [], []]
@@ -273,13 +271,13 @@ def one_online_run(X, y, seed, f1_results, acc_results):
     y_stream = y[n_base:]
     batches = np.array_split(np.arange(len(y_stream)), 6)
  
-    # "static" approach where train once on the starting data and never updates
+    # "static" approach 
     static_gb, static_rf, static_lr = train_three_models(X_base, y_base)
     static_gb_guess = static_gb.predict(X_stream)
     static_rf_guess = static_rf.predict(X_stream)
     static_lr_guess = static_lr.predict(X_stream)
  
-    # "retrained" approach where its retrain on everything seen after each batch
+    # "retrained" approach 
     gb, rf, lr = static_gb, static_rf, static_lr
     X_seen = X_base
     y_seen = y_base
@@ -291,7 +289,7 @@ def one_online_run(X, y, seed, f1_results, acc_results):
         X_batch = X_stream.iloc[batch]
         y_batch = y_stream[batch]
  
-        # predict the new batch (answer is still hidden).
+        # predict the new batch.
         retrain_gb_guess.extend(gb.predict(X_batch))
         retrain_rf_guess.extend(rf.predict(X_batch))
         retrain_lr_guess.extend(lr.predict(X_batch))
@@ -308,7 +306,6 @@ def one_online_run(X, y, seed, f1_results, acc_results):
     votes[:, 2] = static_lr_guess
     wm_guess, final_weights = weighted_majority(votes, y_stream)
  
-    # Saves the scores of every approach for this run.
     all_guesses = {
         "GB static (never updated)": static_gb_guess,
         "GB retrained each batch": np.array(retrain_gb_guess),

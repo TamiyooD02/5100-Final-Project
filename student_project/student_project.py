@@ -133,7 +133,7 @@ def preprocess_data(df):
         if col_max > col_min:
             student_info[col] = (student_info[col] - col_min) / (col_max - col_min)
         else:
-            student_info[col] = 0.0  # A column with one value can be set to 0
+            student_info[col] = 0.0
     # Put the target back and return the processed DataFrame
     student_info["at_risk"] = target.values
     return student_info
